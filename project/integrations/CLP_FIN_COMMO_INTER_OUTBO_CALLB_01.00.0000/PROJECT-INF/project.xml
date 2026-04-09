@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns3:icsproject name="project_1" version="10.1" cversion="100" modelType="freeform" xmlns="http://www.oracle.com/2014/03/ics/project/definition" xmlns:ns2="http://www.oracle.com/2014/03/ics/flow/definition" xmlns:ns3="http://www.oracle.com/2014/03/ics/project">
+    <projectCode>CLP_FIN_COMMO_INTER_OUTBO_CALLB</projectCode>
+    <projectVersion>01.00.0000</projectVersion>
+    <projectName>CLP_FIN_Common_Interface_Outbound_Callback</projectName>
+    <projectDescription>This is a generic interface which will be triggered as a part of callback upon the custom ESS job for BI report is completed in oracle ERP.</projectDescription>
+    <percentComplete>100</percentComplete>
+    <projectHasErrors>false</projectHasErrors>
+    <projectHasWarnings>false</projectHasWarnings>
+    <ns3:icsflow name="flow_1">
+        <ns2:application name="application_13">
+            <ns2:role>source</ns2:role>
+            <ns2:adapter>
+                <ns2:type>app-adapter</ns2:type>
+                <ns2:code>TEST_ERP_CONNECTION</ns2:code>
+                <ns2:name>getExportBulkData</ns2:name>
+                <ns2:property name="hasAttachment" value="false"/>
+            </ns2:adapter>
+            <ns2:mep>fire-and-forget</ns2:mep>
+            <ns2:outbound name="outbound_14">
+                <ns2:binding>soap</ns2:binding>
+                <ns2:operation>onEvent</ns2:operation>
+                <ns2:resourceGroup name="resourcegroup_15">
+                    <ns2:resource name="resource_17" location="../resources/application_13/outbound_14/resourcegroup_15/getExportBulkData_REQUEST.wsdl" type="wsdl"/>
+                    <ns2:resource name="resource_4116" location="../resources/application_13/outbound_14/resourcegroup_15/getExportBulkData_REQUEST-ERPInteg_Export_Completed.jca" type="jca"/>
+                </ns2:resourceGroup>
+                <ns2:output name="output_19">
+                    <ns2:role>request</ns2:role>
+                    <ns2:messageContextRef refUri="messagecontext_18"/>
+                </ns2:output>
+            </ns2:outbound>
+        </ns2:application>
+        <ns2:application name="application_3895">
+            <ns2:role>target</ns2:role>
+            <ns2:adapter>
+                <ns2:type>app-adapter</ns2:type>
+                <ns2:code>CONN_OIC_REST_TRIGGER</ns2:code>
+                <ns2:name>Invoke_MainIntegration</ns2:name>
+                <ns2:property name="hasAttachment" value="false"/>
+            </ns2:adapter>
+            <ns2:mep>push-sync</ns2:mep>
+            <ns2:inbound name="inbound_3896">
+                <ns2:operation>execute</ns2:operation>
+                <ns2:resourceGroup name="resourcegroup_3897">
+                    <ns2:resource name="resource_3900" location="../resources/application_3895/inbound_3896/resourcegroup_3897/Invoke_MainIntegration_REQUEST.wsdl" type="wsdl"/>
+                    <ns2:resource name="resource_4066" location="../resources/application_3895/inbound_3896/resourcegroup_3897/Invoke_MainIntegration_REQUEST.jca" type="jca"/>
+                    <ns2:resource name="resource_4067" location="../resources/application_3895/inbound_3896/resourcegroup_3897/ICSFault.xsd" type="xsd"/>
+                </ns2:resourceGroup>
+                <ns2:input name="input_3902">
+                    <ns2:role>request</ns2:role>
+                    <ns2:messageContextRef refUri="messagecontext_3901"/>
+                </ns2:input>
+                <ns2:output name="output_3904">
+                    <ns2:role>response</ns2:role>
+                    <ns2:messageContextRef refUri="messagecontext_3903"/>
+                </ns2:output>
+                <ns2:output name="output_3906">
+                    <ns2:role>fault</ns2:role>
+                    <ns2:subRole>APIInvocationError</ns2:subRole>
+                    <ns2:messageContextRef refUri="messagecontext_3905"/>
+                </ns2:output>
+            </ns2:inbound>
+        </ns2:application>
+        <ns2:application name="application_3912">
+            <ns2:role>target</ns2:role>
+            <ns2:adapter>
+                <ns2:type>app-adapter</ns2:type>
+                <ns2:code>PRESEEDED_COLLOCATED_CONN_1741</ns2:code>
+                <ns2:name>InvokeIntegration_DataDogAPI_ErrorLog</ns2:name>
+                <ns2:property name="hasAttachment" value="false"/>
+            </ns2:adapter>
+            <ns2:mep>push-sync</ns2:mep>
+            <ns2:inbound name="inbound_3913">
+                <ns2:operation>POST</ns2:operation>
+                <ns2:resourceGroup name="resourcegroup_3914">
+                    <ns2:resource name="resource_3917" location="../resources/application_3912/inbound_3913/resourcegroup_3914/InvokeIntegration_DataDogAPI_ErrorLog_REQUEST.wsdl" type="wsdl"/>
+                    <ns2:resource name="resource_4124" location="../resources/application_3912/inbound_3913/resourcegroup_3914/InvokeIntegration_DataDogAPI_ErrorLog_REQUEST.jca" type="jca"/>
+                    <ns2:resource name="resource_4125" location="../resources/application_3912/inbound_3913/resourcegroup_3914/ICSFault.xsd" type="xsd"/>
+                </ns2:resourceGroup>
+                <ns2:input name="input_3919">
+                    <ns2:role>request</ns2:role>
+                    <ns2:messageContextRef refUri="messagecontext_3918"/>
+                </ns2:input>
+                <ns2:output name="output_3921">
+                    <ns2:role>response</ns2:role>
+                    <ns2:messageContextRef refUri="messagecontext_3920"/>
+                </ns2:output>
+                <ns2:output name="output_3923">
+                    <ns2:role>fault</ns2:role>
+                    <ns2:subRole>APIInvocationError</ns2:subRole>
+                    <ns2:messageContextRef refUri="messagecontext_3922"/>
+                </ns2:output>
+            </ns2:inbound>
+        </ns2:application>
+        <ns2:processor name="processor_1">
+            <ns2:type>integrationMetadata</ns2:type>
+            <ns2:role>undefined</ns2:role>
+            <ns2:resourceGroup name="resourcegroup_2">
+                <ns2:resource name="resource_3" location="../resources/processor_1/resourcegroup_2/ICSIntegrationMetadata.xsd" type="xsd"/>
+            </ns2:resourceGroup>
+            <ns2:output name="output_5">
+                <ns2:messageContextRef refUri="messagecontext_4"/>
+            </ns2:output>
+        </ns2:processor>
+        <ns2:processor name="processor_6">
+            <ns2:type>messageTracker</ns2:type>
+            <ns2:role>messageTracker:global</ns2:role>
+            <ns2:trackingVariableGroup>
+                <ns2:trackingVariable>
+                    <ns2:role>tracking_var_1</ns2:role>
+                    <ns2:primary>true</ns2:primary>
+                    <ns2:name>SummaryStatus</ns2:name>
+                    <ns2:xpath>/onEvent/ErpExportBulkDataEvent/SUMMARYSTATUS</ns2:xpath>
+                    <ns2:messageContextRef refUri="messagecontext_18"/>
+                    <ns2:output name="output_8">
+                        <ns2:messageContextRef refUri="messagecontext_7"/>
+                    </ns2:output>
+                </ns2:trackingVariable>
+                <ns2:trackingVariable>
+                    <ns2:role>tracking_var_2</ns2:role>
+                    <ns2:primary>false</ns2:primary>
+                    <ns2:name>ERPRequestId</ns2:name>
+                    <ns2:xpath>/onEvent/ErpExportBulkDataEvent/JOBS/REQUESTID</ns2:xpath>
+                    <ns2:messageContextRef refUri="messagecontext_18"/>
+                    <ns2:output name="output_10">
+                        <ns2:messageContextRef refUri="messagecontext_9"/>
+                    </ns2:output>
+                </ns2:trackingVariable>
+                <ns2:trackingVariable>
+                    <ns2:role>tracking_var_3</ns2:role>
+                    <ns2:primary>false</ns2:primary>
+                    <ns2:name>DocumentId</ns2:name>
+                    <ns2:xpath>/onEvent/ErpExportBulkDataEvent/DOCUMENTID</ns2:xpath>
+                    <ns2:messageContextRef refUri="messagecontext_18"/>
+                    <ns2:output name="output_12">
+                        <ns2:messageContextRef refUri="messagecontext_11"/>
+                    </ns2:output>
+                </ns2:trackingVariable>
+            </ns2:trackingVariableGroup>
+        </ns2:processor>
+        <ns2:processor name="processor_3735">
+            <ns2:type>assignment</ns2:type>
+            <ns2:role>undefined</ns2:role>
+            <ns2:resourceGroup name="resourcegroup_4117">
+                <ns2:resource name="resource_4118" location="../resources/processor_3735/resourcegroup_4117/expr.properties" type="properties"/>
+            </ns2:resourceGroup>
+            <ns2:resourceRef refUri="messagecontext_18">
+                <ns2:role>primary-source</ns2:role>
+            </ns2:resourceRef>
+            <ns2:output name="output_3739">
+                <ns2:messageContextRef refUri="messagecontext_3738"/>
+            </ns2:output>
+        </ns2:processor>
+        <ns2:processor name="processor_3809">
+            <ns2:type>catchAll</ns2:type>
+            <ns2:role>undefined</ns2:role>
+            <ns2:resourceGroup name="resourcegroup_3810">
+                <ns2:resource name="resource_3811" location="../resources/processor_3809/resourcegroup_3810/ICSFault.xsd" type="xsd"/>
+            </ns2:resourceGroup>
+            <ns2:output name="output_3813">
+                <ns2:messageContextRef refUri="messagecontext_3812"/>
+            </ns2:output>
+        </ns2:processor>
+        <ns2:processor name="processor_3848">
+            <ns2:type>throw</ns2:type>
+            <ns2:role>undefined</ns2:role>
+            <ns2:resourceGroup name="resourcegroup_3849">
+                <ns2:resource name="resource_3850" location="../resources/processor_3848/resourcegroup_3849/ICSFault.wsdl" type="wsdl"/>
+            </ns2:resourceGroup>
+            <ns2:resourceGroup name="resourcegroup_4119">
+                <ns2:role>exprBuilderProperties</ns2:role>
+                <ns2:resource name="resource_4120" location="../resources/processor_3848/resourcegroup_4119/CODEexpr.properties" type="properties">
+                    <ns2:role>CODE</ns2:role>
+                    <ns2:property name="dependent-dvms" value="CLP_Common_Error_Details_Lookup"/>
+                </ns2:resource>
+                <ns2:resource name="resource_4121" location="../resources/processor_3848/resourcegroup_4119/DETAILSexpr.properties" type="properties">
+                    <ns2:role>DETAILS</ns2:role>
+                    <ns2:property name="dependent-dvms" value="CLP_Common_Error_Details_Lookup"/>
+                </ns2:resource>
+                <ns2:resource name="resource_4122" location="../resources/processor_3848/resourcegroup_4119/PRECONDITIONexpr.properties" type="properties">
+                    <ns2:role>PRECONDITION</ns2:role>
+                </ns2:resource>
+                <ns2:resource name="resource_4123" location="../resources/processor_3848/resourcegroup_4119/REASONexpr.properties" type="properties">
+                    <ns2:role>REASON</ns2:role>
+                    <ns2:property name="dependent-dvms" value="CLP_Common_Error_Details_Lookup"/>
+                </ns2:resource>
+            </ns2:resourceGroup>
+            <ns2:resourceRef refUri="messagecontext_18">
+                <ns2:role>primary-source</ns2:role>
+            </ns2:resourceRef>
+            <ns2:output name="output_3852">
+                <ns2:messageContextRef refUri="messagecontext_3851"/>
+            </ns2:output>
+            <ns2:processorName>ThrowFault_Error_Status</ns2:processorName>
+        </ns2:processor>
+        <ns2:processor name="processor_3907">
+            <ns2:type>transformer</ns2:type>
+            <ns2:role>transformer:response-map</ns2:role>
+            <ns2:resourceGroup name="resourcegroup_3910">
+                <ns2:resource name="resource_3911" location="../resources/processor_3907/resourcegroup_3910/req_b1b5dfd386f348a2a118885a023887a0.xsl" type="xslt"/>
+            </ns2:resourceGroup>
+            <ns2:resourceRef refUri="messagecontext_3738">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>Var_JobName</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:resourceRef refUri="messagecontext_4">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>self</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:resourceRef refUri="messagecontext_7">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>tracking_var_1</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:resourceRef refUri="messagecontext_9">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>tracking_var_2</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:resourceRef refUri="messagecontext_11">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>tracking_var_3</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:input name="input_3908">
+                <ns2:messageContextRef refUri="messagecontext_18"/>
+            </ns2:input>
+            <ns2:output name="output_3909">
+                <ns2:messageContextRef refUri="messagecontext_3901"/>
+            </ns2:output>
+            <ns2:property name="has-mappings" value="true"/>
+            <ns2:property name="dependent-dvms" value="CLP_Common_FIN_Interface_Outbound_Lookup"/>
+        </ns2:processor>
+        <ns2:processor name="processor_3924">
+            <ns2:type>transformer</ns2:type>
+            <ns2:role>transformer:response-map</ns2:role>
+            <ns2:resourceGroup name="resourcegroup_3927">
+                <ns2:resource name="resource_3928" location="../resources/processor_3924/resourcegroup_3927/req_a6f7f4a22832494cab0af2fabb6142af.xsl" type="xslt"/>
+            </ns2:resourceGroup>
+            <ns2:resourceRef refUri="messagecontext_3812">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>GlobalFaultObject</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:resourceRef refUri="messagecontext_4">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>self</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:resourceRef refUri="messagecontext_7">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>tracking_var_1</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:resourceRef refUri="messagecontext_9">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>tracking_var_2</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:resourceRef refUri="messagecontext_11">
+                <ns2:role>secondary-source</ns2:role>
+                <ns2:subRole>tracking_var_3</ns2:subRole>
+            </ns2:resourceRef>
+            <ns2:input name="input_3925">
+                <ns2:messageContextRef refUri="messagecontext_18"/>
+            </ns2:input>
+            <ns2:output name="output_3926">
+                <ns2:messageContextRef refUri="messagecontext_3918"/>
+            </ns2:output>
+            <ns2:property name="has-mappings" value="true"/>
+            <ns2:property name="dependent-dvms" value="CLP_Common_FIN_Interface_Outbound_Lookup,CLP_Common_Error_Details_Lookup"/>
+        </ns2:processor>
+        <ns2:messageContext name="messagecontext_4">
+            <ns2:resourceRef refUri="processor_1/resourcegroup_2/resource_3"/>
+            <ns2:rootElement elementName="metadata" namespace="http://www.oracle.com/2014/03/ic/integration/metadata"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_7">
+            <ns2:rootElement elementName="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_9">
+            <ns2:rootElement elementName="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_11">
+            <ns2:rootElement elementName="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_18">
+            <ns2:resourceRef refUri="application_13/outbound_14/resourcegroup_15/resource_17"/>
+            <ns2:rootElement elementName="onEvent" namespace="http://xmlns.oracle.com/cloud/adapter/erp/getExportBulkData_REQUEST/types"/>
+            <ns2:wsdlMessage messageName="onEventRequestMessage" namespace="http://xmlns.oracle.com/cloud/adapter/erp/getExportBulkData_REQUEST" partName="parameters"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3738">
+            <ns2:rootElement elementName="string" namespace="http://www.w3.org/2001/XMLSchema"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3812">
+            <ns2:resourceRef refUri="processor_3809/resourcegroup_3810/resource_3811"/>
+            <ns2:rootElement elementName="fault" namespace="http://www.oracle.com/2014/03/ics/fault"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3851">
+            <ns2:resourceRef refUri="processor_3848/resourcegroup_3849/resource_3850"/>
+            <ns2:rootElement elementName="fault" namespace="http://www.oracle.com/2014/03/ics/fault"/>
+            <ns2:wsdlMessage messageName="faultMessage" namespace="http://www.oracle.com/2014/03/ics/fault" partName="parameters"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3901">
+            <ns2:resourceRef refUri="application_3895/inbound_3896/resourcegroup_3897/resource_3900"/>
+            <ns2:rootElement elementName="execute" namespace="http://xmlns.oracle.com/cloud/adapter/REST/Invoke_MainIntegration_REQUEST/types"/>
+            <ns2:wsdlMessage messageName="executeRequestMessage" namespace="http://xmlns.oracle.com/cloud/adapter/REST/Invoke_MainIntegration_REQUEST" partName="parameters"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3903">
+            <ns2:resourceRef refUri="application_3895/inbound_3896/resourcegroup_3897/resource_3900"/>
+            <ns2:rootElement elementName="executeResponse" namespace="http://xmlns.oracle.com/cloud/adapter/REST/Invoke_MainIntegration_REQUEST/types"/>
+            <ns2:wsdlMessage messageName="executeResponseMessage" namespace="http://xmlns.oracle.com/cloud/adapter/REST/Invoke_MainIntegration_REQUEST" partName="parameters"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3905">
+            <ns2:resourceRef refUri="application_3895/inbound_3896/resourcegroup_3897/resource_3900"/>
+            <ns2:rootElement elementName="APIInvocationError" namespace="http://xmlns.oracle.com/cloud/generic/rest/fault/REST/Invoke_MainIntegration"/>
+            <ns2:wsdlMessage messageName="APIInvocationError" namespace="http://xmlns.oracle.com/cloud/adapter/REST/Invoke_MainIntegration_REQUEST" partName="parameters"/>
+            <ns2:wsdlFault faultName="APIInvocationError" namespace="http://xmlns.oracle.com/cloud/adapter/REST/Invoke_MainIntegration_REQUEST"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3918">
+            <ns2:resourceRef refUri="application_3912/inbound_3913/resourcegroup_3914/resource_3917"/>
+            <ns2:rootElement elementName="POST" namespace="http://xmlns.oracle.com/cloud/adapter/collocatedics/InvokeIntegration_DataDogAPI_ErrorLog_REQUEST/types"/>
+            <ns2:wsdlMessage messageName="POSTRequestMessage" namespace="http://xmlns.oracle.com/cloud/adapter/collocatedics/InvokeIntegration_DataDogAPI_ErrorLog_REQUEST" partName="parameters"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3920">
+            <ns2:resourceRef refUri="application_3912/inbound_3913/resourcegroup_3914/resource_3917"/>
+            <ns2:rootElement elementName="POSTResponse" namespace="http://xmlns.oracle.com/cloud/adapter/collocatedics/InvokeIntegration_DataDogAPI_ErrorLog_REQUEST/types"/>
+            <ns2:wsdlMessage messageName="POSTResponseMessage" namespace="http://xmlns.oracle.com/cloud/adapter/collocatedics/InvokeIntegration_DataDogAPI_ErrorLog_REQUEST" partName="parameters"/>
+        </ns2:messageContext>
+        <ns2:messageContext name="messagecontext_3922">
+            <ns2:resourceRef refUri="application_3912/inbound_3913/resourcegroup_3914/resource_3917"/>
+            <ns2:rootElement elementName="APIInvocationError" namespace="http://xmlns.oracle.com/cloud/generic/rest/fault/collocatedics/InvokeIntegration_DataDogAPI_ErrorLog"/>
+            <ns2:wsdlMessage messageName="APIInvocationError" namespace="http://xmlns.oracle.com/cloud/adapter/collocatedics/InvokeIntegration_DataDogAPI_ErrorLog_REQUEST" partName="parameters"/>
+            <ns2:wsdlFault faultName="APIInvocationError" namespace="http://xmlns.oracle.com/cloud/adapter/collocatedics/InvokeIntegration_DataDogAPI_ErrorLog_REQUEST"/>
+        </ns2:messageContext>
+        <ns2:commonNamespaceMaps/>
+        <ns2:orchestration>
+            <ns2:integrationMetadata id="im0" refUri="processor_1"/>
+            <ns2:globalTry id="gt0">
+                <ns2:receive trackingRefUri="processor_6" id="r0" refUri="application_13/outbound_14/output_19"/>
+                <ns2:try id="t2" name="Scope_Main_Process" description="Main scope for processing">
+                    <ns2:label id="l0" name="Assign_GlobalVariables" description="Assignment of variables used across this interface">
+                        <ns2:assignment id="a0" refUri="processor_3735"/>
+                    </ns2:label>
+                    <ns2:throw id="th0" refUri="processor_3848"/>
+                    <ns2:try id="t0" name="Scope_Invoke_MainIntegration" description="scope to invoke the main integration">
+                        <ns2:transformer id="m0" refUri="processor_3907"/>
+                        <ns2:invoke id="i0" refUri="application_3895" name="REST1"/>
+                    </ns2:try>
+                </ns2:try>
+                <ns2:stop id="st0"/>
+                <ns2:catchAll id="ta0" refUri="processor_3809">
+                    <ns2:try id="t1" name="Scope_InvokeDataDog_Interface" description="scope to invoke the CLP_Common_InterfaceDataDog service to log errors.">
+                        <ns2:transformer id="m1" refUri="processor_3924"/>
+                        <ns2:invoke id="i1" refUri="application_3912" name="Integration1"/>
+                    </ns2:try>
+                    <ns2:stop id="st1"/>
+                </ns2:catchAll>
+            </ns2:globalTry>
+        </ns2:orchestration>
+    </ns3:icsflow>
+</ns3:icsproject>

@@ -1,0 +1,31 @@
+<adapter-config xsdTargetNamespace="http://xmlns.oracle.com/cloud/adapter/erp/getExportBulkData_REQUEST/types" adapterType="SOAP" name="getExportBulkData_REQUESTPortType" adapter="erp" wsdlLocation="getExportBulkData_REQUEST.wsdl" xmlns="http://platform.integration.oracle/blocks/adapter/fw/metadata">
+  <connection-factory location="cloud/CloudAdapter">
+    <non-managed-connection managedConnectionFactoryClassName="oracle.cloud.connector.fa.FAConnectionFactory">
+      <property name="FilterExpression" value="&lt;xpathExpr xmlns:ns0=&quot;http://xmlns.oracle.com/apps/financials/commonModules/shared&quot;>  $inputVariable/ns0:JOBS[1]/ns0:JOBNAME='CLP Fixed Asset Sync to TEMS'  or $inputVariable/ns0:JOBS[1]/ns0:JOBNAME='CLP PPM Project Details To EPBCS' or $inputVariable/ns0:JOBS[1]/ns0:JOBNAME='CLP CM Bank Balances Sync To GTMS' or $inputVariable/ns0:JOBS[1]/ns0:JOBNAME='CLP Asset Details To EPBCS' or $inputVariable/ns0:JOBS[1]/ns0:JOBNAME='CLP User Roles and Privileges to Walkme' or $inputVariable/ns0:JOBS[1]/ns0:JOBNAME='CLP Fuel Cost GL Balance Extract from Oracle to EFMS' or $inputVariable/ns0:JOBS[1]/ns0:JOBNAME='CLP Capital Allowance to Fixed Assets' or $inputVariable/ns0:JOBS[1]/ns0:JOBNAME='CLP GL Payroll to PPM Labor Cost Difference'  &lt;/xpathExpr>"/>
+      <property name="Host" value="%%TEST_ERP_CONNECTION_Host"/>
+      <property name="SubscribeEvent" value="ERPInteg_Export_Completed"/>
+      <property name="SubscribeEventName" value="{http://xmlns.oracle.com/apps/financials/commonModules/shared}ErpExportBulkDataEvent"/>
+      <property name="applicationVersion" value="1.0"/>
+      <property name="cloud.adapter.plugin.version" value="23.04.1"/>
+      <property name="cloud.adapter.sdk.version" value="23.04.1"/>
+      <property name="configureOption" value="events"/>
+      <property name="csfMap" value="oracle.cloud.adapter"/>
+      <property name="csfkey" value="a8807468a9b3b006c1ba8f707b1d83cb225c72ec524aa2c7aa9e07134dbf39bf"/>
+      <property name="enrichmentType" value="SOAP"/>
+      <property name="eventCatalogURL" value="%%TEST_ERP_CONNECTION_eventCatalogURL"/>
+      <property name="interfaceCatalogURL" value="%%TEST_ERP_CONNECTION_interfaceCatalogURL"/>
+      <property name="lastSaved" value="2024.11.19.11.16.45"/>
+      <property name="privateEndpoint" value="false"/>
+      <property name="restResourceURIs" value=""/>
+      <property name="securityPolicy" value="FA_OAUTH_AUTHORIZATION_CODE_CREDENTIALS"/>
+      <property name="serviceEndpoints" value="%%TEST_ERP_CONNECTION_serviceEndpoints"/>
+      <property name="targetWSDLURL" value="%%TEST_ERP_CONNECTION_targetWSDLURL"/>
+    </non-managed-connection>
+  </connection-factory>
+  <endpoint-activation portType="getExportBulkData_REQUESTPortType" operation="onEvent">
+    <activation-spec className="oracle.tip.adapter.cloud.CloudActivationSpec">
+      <property name="targetOperation" value="onEvent"/>
+      <property name="operationPath" value="http://xmlns.oracle.com/fa/event/onEvent"/>
+    </activation-spec>
+  </endpoint-activation>
+</adapter-config>

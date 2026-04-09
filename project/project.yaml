@@ -1,0 +1,64 @@
+---
+id: FIN
+code: FIN
+name: FIN1
+type: DEVELOPED
+smartTags:
+- app:integration
+- app:erp
+- style:app driven orchestration
+- app:rest
+revision: 0
+projectRevision: 2928
+status: CONFIGURED
+createdBy: 4b2b8816b51844d79a689e558ccef761
+createdDate: 2025-01-13T11:55:30.961+0000
+updatedBy: 4b2b8816b51844d79a689e558ccef761
+updatedDate: 2025-01-13T11:55:30.961+0000
+latestBy: baharul.mazumder@clp.com.hk
+latestDate: 2026-03-30T10:19:35.597+0000
+CAV: 1
+simplifiedMode: false
+assets:
+  integrations:
+  - id: CLP_FIN_COMMO_INTER_OUTBO_CALLB|01.00.0000
+    name: CLP_FIN_Common_Interface_Outbound_Callback
+    revision: 0
+    updatedBy: svc_oic_consent_sit@clp.com.hk
+    updatedDate: 2026-03-26T10:29:47.570+0000
+  connections:
+  - id: CONN_OIC_REST_TRIGGER
+    name: Conn_REST_OIC_TriggerInvoke_OAuth
+    revision: 3
+    updatedBy: shruti.kutlehria@clp.com.hk
+    updatedDate: 2025-07-07T14:51:40.232+0000
+  - id: PRESEEDED_COLLOCATED_CONN_1741
+    name: Local Integration
+    revision: 0
+    updatedBy: debadatta.bhattachar@clp.com.hk
+    updatedDate: 2024-06-21T08:15:04.369+0000
+  - id: TEST_ERP_CONNECTION
+    name: Conn_ERPCloud_OAuth_TriggerInvoke
+    revision: 3
+    updatedBy: shruti.kutlehria@clp.com.hk
+    updatedDate: 2025-02-11T06:20:25.252+0000
+  lookups:
+  - id: CLP_Common_Error_Details_Lookup
+    name: CLP_Common_Error_Details_Lookup
+    revision: 0
+    updatedBy: 4b2b8816b51844d79a689e558ccef761
+    updatedDate: 2025-01-13T11:55:37.611+0000
+  - id: CLP_Common_FIN_Interface_Outbound_Lookup
+    name: CLP_Common_FIN_Interface_Outbound_Lookup
+    revision: 3
+    updatedBy: javed.mohammed@clp.com.hk
+    updatedDate: 2025-05-15T12:37:01.600+0000
+  labels:
+  - id: PH2_MIGRATION_30MAR2026
+    name: PH2_Migration_30Mar2026
+    revision: 1
+    updatedBy: baharul.mazumder@clp.com.hk
+    updatedDate: 2026-03-30T10:19:35.564+0000
+origin:
+  tenantOCID: ocid1.tenancy.oc1..aaaaaaaaw6bed2k5dtownevwyuyu2zya2zlalncn5fjgxhofxvjjn2qqoemq
+  serviceInstanceOCID: ocid1.integrationinstance.oc1.ap-singapore-1.amaaaaaalbz6auaavkocm4x2atjiqziat5r77k3hrfgg2r3uymgrvzdx6aha

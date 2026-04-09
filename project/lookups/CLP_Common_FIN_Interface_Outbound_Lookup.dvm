@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dvm name="CLP_Common_FIN_Interface_Outbound_Lookup" xmlns="http://xmlns.oracle.com/dvm">
+    <description>CLP Outbound Integration Configuration Lookup</description>
+    <columns>
+        <column name="Integration_Id"/>
+        <column name="JobPackage_Name"/>
+        <column name="JobDefination_Name"/>
+        <column name="Job_Options"/>
+        <column name="FileNamePrefix_FirstPeriod"/>
+        <column name="FileNamePrefix_SecondPeriod"/>
+        <column name="FileNamePrefix_ThirdPeriod"/>
+        <column name="FileNamePrefix_FourthPeriod"/>
+        <column name="ReportDataFileName_Suffix"/>
+        <column name="Source"/>
+        <column name="Target"/>
+        <column name="EnvName"/>
+        <column name="JobName"/>
+        <column name="Success_ToEmail"/>
+        <column name="Failure_ToEmail"/>
+        <column name="Integration_Name"/>
+        <column name="FileDecryptDir"/>
+        <column name="UnZipDir"/>
+        <column name="ReportAbsolute_PrevRun"/>
+        <column name="ReportAbsoluteCurr_Run"/>
+        <column name="DefaultStartDate"/>
+        <column name="ParentIntegrationName"/>
+        <column name="FinalSFTPFileExt"/>
+        <column name="HeaderRecord"/>
+        <column name="ESSCompletedState"/>
+        <column name="maxRetry"/>
+        <column name="IntegrationURL"/>
+    </columns>
+    <rows>
+        <row>
+            <cell>INT293</cell>
+            <cell>/oracle/apps/ess/custom/FIN/PPMProjectDetailsToEPBCS</cell>
+            <cell>CLPPPMProjectDetailsToEPBCS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>Oracle EPBCS</cell>
+            <cell>SIT</cell>
+            <cell>CLP PPM Project Details To EPBCS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int293_OracleERPToEPBCS_PPMProjectDetails_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/Custom/Integrations/Finance/PPM/293_PPMProjectDetails/CLP_PPMProjectDetailsInfo_REP.xdo</cell>
+            <cell>/Custom/Integrations/Finance/PPM/293_PPMProjectDetails/CLP_PPMProjectDetailsInfo_REP.xdo</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT293_ORACLE_PPMPRO_MAIN_V1/1.0/</cell>
+        </row>
+        <row>
+            <cell>EPBCS_Common</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>OIC</cell>
+            <cell>Oracle EPBCS</cell>
+            <cell>SIT</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>CLP_Common_Interface_EPBCS_Upload</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/CLP_Common_Interface_EPBCS_Upload/1.0</cell>
+        </row>
+        <row>
+            <cell>INT10828</cell>
+            <cell>/oracle/apps/ess/custom/Finance/FixedAsset/</cell>
+            <cell>ClpFixedAssetSyncToTEMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell>AssetClassMstrdata_out1_</cell>
+            <cell>AssetCodeMstrdata_out1_</cell>
+            <cell>AssetTypeMstrdata_out1_</cell>
+            <cell>AssetTransaction_out1_</cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>TEMS</cell>
+            <cell>SIT</cell>
+            <cell>CLP Fixed Asset Sync to TEMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int10828_FINToTEMS_FixedAssetSync_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT108_FINTOT_FIXEDA_MAIN_V1/1.0/</cell>
+        </row>
+        <row>
+            <cell>INT5001</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>OIC</cell>
+            <cell>TWILIO</cell>
+            <cell>SIT</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>INT5001_Common_Twilio_Email_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT7.6</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>BOC</cell>
+            <cell>SIT</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int7_6_OracleERPToBOC_PaymentFiles_Main_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>CLP_PAYMENT</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>BANKS</cell>
+            <cell>SIT</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>CLP_Common_OracleERP_PaymentFiles_Event_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT7</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>HSBC</cell>
+            <cell>SIT</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int7_OracleERPToHSBC_PaymentFiles_Main_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT1290</cell>
+            <cell>/oracle/apps/ess/custom/FIN/AssetDetailsToEPBCS</cell>
+            <cell>CLPAssetDetailsToEPBCS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>Oracle EPBCS</cell>
+            <cell>SIT</cell>
+            <cell>CLP Asset Details To EPBCS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int1290_OracleFINToEPBCS_FAAssetDetails_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/Custom/Integrations/Finance/EPM/EPBC_FA_AssetDetails_Meta.xdo</cell>
+            <cell>/Custom/Integrations/Finance/EPM/EPBC_FA_AssetDetails_Meta.xdo</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT129_ORACLE_FAASSE_MAIN_V1/1.0/</cell>
+        </row>
+        <row>
+            <cell>INT3.3</cell>
+            <cell>/oracle/apps/ess/custom/oracle/apps/ess/financials/cashManagement/bankStatements</cell>
+            <cell>CLPCMBankBalancesSyncToGTMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP CM Bank Balances Sync To GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int3_3_CMToGTMS_CashManagement_Scheduler_9_30_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/Custom/Integrations/Finance/CM/INT3.3_GTMS_Cash_Management/CLP_GTMS_Parameters_REP.xdo</cell>
+            <cell>/Custom/Integrations/Finance/CM/INT3.3_GTMS_Cash_Management/CLP_GTMS_CM_REP.xdo</cell>
+            <cell></cell>
+            <cell>Int3_3_CMToGTMS_CashManagement_Scheduler_15_00_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT3_3_CMTOG_CASHM_MAIN_V1/1.0/</cell>
+        </row>
+        <row>
+            <cell>INT1334</cell>
+            <cell>/oracle/apps/ess/custom/oracle/apps/ess/Finance/GL/</cell>
+            <cell>CLPElectricitySalesReceiptToGTMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP Electricity Sales Receipt To GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>INT1334_GLToGTMS_ElectricitySalesReceipt_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/Custom/Integrations/Finance/GL/INT1334_ElectricitySalesReceiptGTMS/CLP_GTMS_ElectricitySalesReceipt_REP.xdo</cell>
+            <cell>/Custom/Integrations/Finance/GL/INT1334_ElectricitySalesReceiptGTMS/CLP_GTMS_ElectricitySalesReceipt_REP.xdo</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT133_GLTOGT_ELECTR_MAIN_V1/1.0/</cell>
+        </row>
+        <row>
+            <cell>INT1333</cell>
+            <cell>/oracle/apps/ess/custom/Finance/AP/</cell>
+            <cell>CLPUnpresentedChequeToGTMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP Unpresented Cheque to GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>INT1334_GLToGTMS_UnpresentedCheque_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/Custom/Integrations/Finance/AP/INT1333_GTMSUnpresentedCheque/CLP_GTMS-UNPRESENTED_CHEQUE_REP.xdo</cell>
+            <cell>/Custom/Integrations/Finance/AP/INT1333_GTMSUnpresentedCheque/CLP_GTMS-UNPRESENTED_CHEQUE_REP.xdo</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT3.1</cell>
+            <cell>/oracle/apps/ess/custom/oracle/apps/ess/Finance/AR/</cell>
+            <cell>CLPARReceiptstoGTMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP AR Receipts to GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT10831</cell>
+            <cell>/oracle/apps/ess/custom/Finance/FA/</cell>
+            <cell>CLPAssetDetailsToBARCODE</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>BARCODE</cell>
+            <cell>SIT</cell>
+            <cell>CLP Asset Details to BARCODE</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int10831_ERPToBARCODE_FixedAssets_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT3.2</cell>
+            <cell>/oracle/apps/ess/custom/oracle/apps/ess/Finance/GL/</cell>
+            <cell>CLPGLBankBalancesToGTMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP GL Bank Balances To GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int3_2_ERPToGTMS_BankGLBalances_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT9</cell>
+            <cell>/oracle/apps/ess/custom/financials/AP/</cell>
+            <cell>ClpDailyActualCastOutflowGTMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP AP Daily Actual Cash OutFlow from Oracle to GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT1229</cell>
+            <cell>/oracle/apps/ess/custom/Procurement/INT1229_InvoiceForecast/</cell>
+            <cell>CLPInvoiceForecasttoGTMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP Invoice Forecast to GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT15021</cell>
+            <cell>/oracle/apps/ess/custom/oracle/apps/ess/Finance/FA/</cell>
+            <cell>CLPAssetDetailstoRRMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>RRMS</cell>
+            <cell>SIT</cell>
+            <cell>CLP Asset Details to RRMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int15021_ERPToRRMS_FixedAssets_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT354</cell>
+            <cell>/oracle/apps/ess/custom/Finance/GL/</cell>
+            <cell>CLPFUELCOSTGLBALEXT</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell>INT354_IN1_</cell>
+            <cell>COSTPROCESS_IN1_</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>EFMS</cell>
+            <cell>SIT</cell>
+            <cell>CLP Fuel Cost GL Balance Extract from Oracle to EFMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int354_ERPToEFMS_FuelCostAdj_Consump_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT35_ERPTO_FUELC_CONSU_SENDF_V1/1.0/</cell>
+        </row>
+        <row>
+            <cell>INT1229A</cell>
+            <cell>/oracle/apps/ess/custom/Procurement/INT1229_POCommitOpenGR/</cell>
+            <cell>CLPPOCommitmentOpenGRtoGTMS</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP PO Commitment Open GR to GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT1229B</cell>
+            <cell>/oracle/apps/ess/custom/Finance/AP/INT15038_MonthlyForecast_OpenAP/</cell>
+            <cell>CLPMONTHLYFORECASTOPENINV</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>GTMS Reval</cell>
+            <cell>SIT</cell>
+            <cell>CLP Monthly Forecast of Open Invoice from Oracle to GTMS</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+        </row>
+        <row>
+            <cell>INT15053</cell>
+            <cell>/oracle/apps/ess/custom/Finance/FA</cell>
+            <cell>CLPCapitalAllowanceToFixedAssets</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>Oracle PPM</cell>
+            <cell>SIT</cell>
+            <cell>CLP Capital Allowance to Fixed Assets</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>INT15053_CapitalAllowanceForFixedAssets_Main_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>INT15053_CapitalAllowanceForFixedAssets_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT15053_CAPITALA_MAIN_V1/1.0/</cell>
+        </row>
+        <row>
+            <cell>INT15080</cell>
+            <cell>/oracle/apps/ess/custom/Finance/PPM/</cell>
+            <cell>CLPProjectBudgetBaselinePlan</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle PPM</cell>
+            <cell>Oracle PPM</cell>
+            <cell>SIT</cell>
+            <cell>CLP Project Budget for Baseline Plan Report</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>INT15080_OraclePPMToPPM_PrjBudgetBaseline_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/Custom/Integrations/Finance/PPM/INT15080_ProjectBudegetBaseline/CLP Project Budget for Baseline Version Report.xdo</cell>
+            <cell>/Custom/Integrations/Finance/PPM/INT15080_ProjectBudegetBaseline/CLP Project Budget for Baseline Version Report.xdo</cell>
+            <cell></cell>
+            <cell>INT15080_OraclePPMToPPM_PrjBudgetBaseline_Main_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT150_ORACLE_PRJBUD_MAIN_V1/1.0/</cell>
+        </row>
+        <row>
+            <cell>INT15062</cell>
+            <cell>/oracle/apps/ess/custom/Finance/General Ledger/BIP Template/</cell>
+            <cell>GLPayrollPPMLaborCostDifference</cell>
+            <cell>EnableEvent=Y</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Oracle FIN</cell>
+            <cell>Oracle PPM</cell>
+            <cell>SIT</cell>
+            <cell>CLP GL Payroll to PPM Labor Cost Difference</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int15062_OracleGLToPPM_LaborCostSync_Main_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>Int15062_OracleGLToPPM_LaborCost_Sch_V1</cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell></cell>
+            <cell>/ic/api/integration/v2/flows/rest/project/FIN/INT150_ORACLE_LABORC_MAIN_V1/1.0/</cell>
+        </row>
+    </rows>
+</dvm>
